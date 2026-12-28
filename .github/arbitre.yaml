@@ -1,0 +1,3 @@
+update:
+  cooldown-days: 7
+  freeze: true

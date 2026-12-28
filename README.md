@@ -15,7 +15,7 @@ jobs:
       contents: read # for GitHub Dependency Graph API
       id-token: write # for OIDC authentication to PG Atlas
     steps:
-      - uses: SCF-Public-Goods-Maintenance/pg-atlas-sbom-action@e4b0185fffeaf046797dfca7dd64239d276d300a # v1.1.0
+      - uses: SCF-Public-Goods-Maintenance/pg-atlas-sbom-action@5ded5b8b3a99bc2ffbae41dd970b16b45a8bd525 # v1.1.1
 ```
 
 That's it. The action uses the default production API URL; no other inputs are required.
@@ -158,7 +158,8 @@ this repository.
 ### `Concurrent submission (409)`
 
 Another SBOM submission is already in progress for this repository. Wait for the current workflow to
-finish or configure the workflow concurrency guard described in [Recommended configuration](#recommended-configuration).
+finish or configure the workflow concurrency guard described in
+[Recommended configuration](#recommended-configuration).
 
 ## Local development
 
@@ -167,48 +168,30 @@ finish or configure the workflow concurrency guard described in [Recommended con
 [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/main.svg)](https://results.pre-commit.ci/latest/github/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/main)
 
 Commits must follow [Conventional Commits](https://www.conventionalcommits.org/). Install the git
-hook so violations are caught before they reach CI:
+hooks so violations are caught before they reach CI:
 
 ```bash
 pip install pre-commit  # or: brew install pre-commit
-pre-commit install --hook-type commit-msg
+pre-commit install
 ```
 
 Releases and `CHANGELOG.md` are managed automatically by
 [release-please](https://github.com/googleapis/release-please) on every push to `main`.
 
-### Linting action.yml and workflow files
+### Validating GitHub Actions
 
-[actionlint](https://github.com/rhysd/actionlint) validates GitHub Actions syntax well beyond plain
-YAML parsing:
+The repository uses [arbitre](https://arbitre.jdx.dev/) to validate workflow and action files. Run
+the configured checks with pre-commit:
 
 ```bash
-# macOS / Linux with Homebrew
-brew install actionlint
-
-# Cross-platform with Go
-go install github.com/rhysd/actionlint/cmd/actionlint@latest
+pre-commit run --all-files
 ```
 
-Then run from the repo root:
+External actions are pinned to commit SHAs. To check that pins are up to date, respecting the
+seven-day cooldown configured in `.github/arbitre.yaml`, run:
 
 ```bash
-actionlint -verbose
-```
-
-### Running the workflow locally with act
-
-[act](https://nektosact.com) lets you run the CI workflow on your machine. The easiest install on
-Linux is as a `gh` extension:
-
-```bash
-gh extension install https://github.com/nektos/gh-act
-```
-
-Dry-run the self-test (fetches your repo's real SBOM but skips submission):
-
-```bash
-gh act push -W .github/workflows/ci.yml
+uvx arbitre update --check
 ```
 
 ## License
