@@ -69,11 +69,11 @@ limitations, and interpretation of verification results.
 
 ## Inputs
 
-| Input             | Required | Default                      | Description                                                                                                                  |
-| ----------------- | -------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `api-url`         | No       | Production PG Atlas endpoint | Base URL of the PG Atlas ingestion API. Override to point at a staging environment, or your weekend experiment.              |
-| `submission-path` | No       | `/ingest/sbom`               | API endpoint path appended to `api-url` for SBOM ingestion. Override if the server exposes the endpoint at a different path. |
-| `dry-run`         | No       | `false`                      | If `true`, fetch the SBOM and obtain the OIDC token but skip the final submission. Useful for testing your setup.            |
+| Input             | Required | Default                     | Description                                                                                                                  |
+| ----------------- | -------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `api-url`         | No       | Production PG Atlas API URL | Base URL of the PG Atlas ingestion API. Override to point at a staging environment, or your weekend experiment.              |
+| `submission-path` | No       | `/ingest/sbom`              | API endpoint path appended to `api-url` for SBOM ingestion. Override if the server exposes the endpoint at a different path. |
+| `dry-run`         | No       | `false`                     | If `true`, fetch the SBOM and obtain the OIDC token but skip the final submission. Useful for testing your setup.            |
 
 ## Outputs
 
@@ -107,7 +107,7 @@ principal mitigations are:
    from the inferred graph, making inflation detectable.
 2. All submissions are logged with the `repository` and `actor` (triggering GitHub user) OIDC claims,
    making falsification an attributable and auditable act.
-3. Community review and the public leaderboard create social accountability.
+3. Community review and the public repository pages create social accountability.
 
 Both GitHub-hosted and self-hosted runners are supported; there is no meaningful difference in the
 integrity guarantees between the two.
@@ -154,6 +154,11 @@ For ecosystems and package managers without tested support, please add to the di
 
 The OIDC token was rejected by the PG Atlas API. This should be rare; if it occurs, open an issue in
 this repository.
+
+### `Concurrent submission (409)`
+
+Another SBOM submission is already in progress for this repository. Wait for the current workflow to
+finish or configure the workflow concurrency guard described in [Recommended configuration](#recommended-configuration).
 
 ## Local development
 
