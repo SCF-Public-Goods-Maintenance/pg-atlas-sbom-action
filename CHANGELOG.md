@@ -6,6 +6,13 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 <!-- Release notes are generated automatically by release-please. Do not edit by hand. -->
 
+## [1.1.1](https://github.com/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/compare/v1.1.0...v1.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **submission:** handle expected http 409 on concurrent submission ([#17](https://github.com/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/issues/17)) ([22fd1cd](https://github.com/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/commit/22fd1cddc860fd4de2ec499fea103f560ea485f1)), refs [#16](https://github.com/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/issues/16)
+
 ## [1.1.0](https://github.com/SCF-Public-Goods-Maintenance/pg-atlas-sbom-action/compare/v1.0.1...v1.1.0) (2026-11-19)
 
 
