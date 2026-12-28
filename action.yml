@@ -145,19 +145,23 @@ runs:
         OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
         SBOM_PATH: ${{ steps.sbom.outputs.sbom-path }}
       run: |
-        HTTP_STATUS=$(curl --silent \
+        HTTP_STATUS=$(curl --silent --show-error \
           --output response.json \
           --write-out "%{http_code}" \
           -X POST \
           -H "Authorization: Bearer ${OIDC_TOKEN}" \
           -H "Content-Type: application/json" \
           --data-binary "@${SBOM_PATH}" \
-          "${API_URL}${SUBMISSION_PATH}")
+          "${API_URL}${SUBMISSION_PATH}") || true
 
         if [[ "${HTTP_STATUS}" == "202" ]]; then
           echo "SBOM submitted successfully (202 Accepted)."
         elif [[ "${HTTP_STATUS}" == "401" ]]; then
           echo "::error title=Authentication failed::The OIDC token was rejected by the PG Atlas API (401)."
+          cat response.json || true
+          exit 1
+        elif [[ "${HTTP_STATUS}" == "409" ]]; then
+          echo "::error title=Concurrent submission::Another SBOM submission is already in progress for this repository (409)."
           cat response.json || true
           exit 1
         elif [[ "${HTTP_STATUS}" == "422" ]]; then
